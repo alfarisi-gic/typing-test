@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Kecepatan Mengetik — HR Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2236;
+    --bg-card-hover: #1f2a42;
+    --accent: #22d3ee;
+    --accent-glow: rgba(34, 211, 238, 0.15);
+    --accent-dim: rgba(34, 211, 238, 0.4);
+    --success: #34d399;
+    --error: #f87171;
+    --warning: #fbbf24;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    --border: rgba(148, 163, 184, 0.1);
+    --border-accent: rgba(34, 211, 238, 0.25);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    --shadow-accent: 0 0 40px rgba(34, 211, 238, 0.08);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(34, 211, 238, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(99, 102, 241, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: var(--accent-glow);
+    border: 1px solid var(--border-accent);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .header-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #f1f5f9 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .header p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── Sections / Cards ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--border-accent);
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-title .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-dim);
+  }
+
+  /* ── Form Elements ── */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  input, select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    padding: 12px 16px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  input::placeholder {
+    color: var(--text-muted);
+  }
+
+  select option {
+    background: var(--bg-card);
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    color: #0a0e17;
+    box-shadow: 0 4px 20px rgba(34, 211, 238, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-danger {
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--error);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+  }
+
+  .btn-danger:hover {
+    background: rgba(248, 113, 113, 0.2);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Typing Area ── */
+  .typing-zone {
+    position: relative;
+  }
+
+  .text-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    line-height: 2;
+    padding: 28px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    min-height: 160px;
+    max-height: 280px;
+    user-select: none;
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+
+  .text-display .char {
+    transition: color 0.08s;
+    position: relative;
+  }
+
+  .text-display .char.correct {
+    color: var(--success);
+  }
+
+  .text-display .char.incorrect {
+    color: var(--error);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .text-display .char.current {
+    color: var(--accent);
+  }
+
+  .text-display .char.current::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 2px;
+    width: 2px;
+    height: 1.2em;
+    background: var(--accent);
+    animation: blink 1s step-end infinite;
+    box-shadow: 0 0 6px var(--accent);
+  }
+
+  .text-display .char.pending {
+    color: var(--text-muted);
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .typing-input-area {
+    position: relative;
+  }
+
+  #typingInput {
+    width: 100%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    padding: 16px 20px;
+    background: var(--bg-primary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #typingInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+  }
+
+  #typingInput:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .input-hint {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  /* ── Live Stats Bar ── */
+  .live-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .stat-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .stat-box.highlight {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-accent);
+  }
+
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-value.green { color: var(--success); }
+  .stat-value.red { color: var(--error); }
+  .stat-value.yellow { color: var(--warning); }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  /* ── Timer Progress ── */
+  .timer-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-primary);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .timer-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #06b6d4);
+    border-radius: 4px;
+    transition: width 1s linear;
+    box-shadow: 0 0 10px var(--accent-dim);
+  }
+
+  /* ── Results ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .result-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .result-card.wpm-card::before { background: linear-gradient(90deg, var(--accent), #06b6d4); }
+  .result-card.acc-card::before { background: linear-gradient(90deg, var(--success), #10b981); }
+  .result-card.err-card::before { background: linear-gradient(90deg, var(--error), #ef4444); }
+
+  .result-card .result-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+
+  .wpm-card .result-icon { background: var(--accent-glow); color: var(--accent); }
+  .acc-card .result-icon { background: rgba(52, 211, 153, 0.12); color: var(--success); }
+  .err-card .result-icon { background: rgba(248, 113, 113, 0.12); color: var(--error); }
+
+  .result-big-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .result-unit {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Rating badge */
+  .rating-section {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .rating-excellent { background: rgba(52, 211, 153, 0.12); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.25); }
+  .rating-good { background: var(--accent-glow); color: var(--accent); border: 1px solid var(--border-accent); }
+  .rating-average { background: rgba(251, 191, 36, 0.12); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.25); }
+  .rating-poor { background: rgba(248, 113, 113, 0.12); color: var(--error); border: 1px solid rgba(248, 113, 113, 0.25); }
+
+  .rating-desc {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* ── History Table ── */
+  .history-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+  }
+
+  .history-table thead th {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 8px 16px;
+  }
+
+  .history-table tbody tr {
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+  }
+
+  .history-table tbody tr:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .history-table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .history-table tbody td:first-child {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .history-table tbody td:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .table-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .table-badge.excellent { background: rgba(52, 211, 153, 0.12); color: var(--success); }
+  .table-badge.good { background: var(--accent-glow); color: var(--accent); }
+  .table-badge.average { background: rgba(251, 191, 36, 0.12); color: var(--warning); }
+  .table-badge.poor { background: rgba(248, 113, 113, 0.12); color: var(--error); }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .empty-state svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    opacity: 0.3;
+  }
+
+  /* ── Animations ── */
+  .fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .live-stats { grid-template-columns: repeat(2, 1fr); }
+    .results-grid { grid-template-columns: 1fr; }
+    .app-container { padding: 24px 16px 40px; }
+    .card { padding: 20px; }
+    .text-display { font-size: 15px; padding: 20px; }
+    .btn-group { flex-direction: column; }
+    .btn-group .btn { width: 100%; }
+    .history-table { font-size: 12px; }
+    .history-table thead th, .history-table tbody td { padding: 10px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- Header -->
+  <div class="header fade-in">
+    <div class="header-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      HR Assessment Tool
+    </div>
+    <h1>Tes Kecepatan Mengetik</h1>
+    <p>Evaluasi akurasi dan kecepatan mengetik kandidat secara real-time dengan teks berbahasa Indonesia</p>
+  </div>
+
+  <!-- Section 1: Data Kandidat -->
+  <div class="card fade-in" id="setupCard">
+    <div class="card-title"><span class="dot"></span> Data Kandidat</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="candidateName">Nama Lengkap</label>
+        <input type="text" id="candidateName" placeholder="Masukkan nama kandidat">
+      </div>
+      <div class="form-group">
+        <label for="candidatePosition">Posisi yang Dilamar</label>
+        <input type="text" id="candidatePosition" placeholder="Contoh: Data Entry Staff">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="textCategory">Kategori Teks</label>
+        <select id="textCategory">
+          <option value="umum">Umum</option>
+          <option value="apoteker">Apoteker / Farmasi</option>
+          <option value="pendaftaran">Pendaftaran / Admisi</option>
+          <option value="akunting">Akunting / Keuangan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="difficultyLevel">Tingkat Kesulitan</label>
+        <select id="difficultyLevel">
+          <option value="easy">Mudah — Kalimat Sederhana</option>
+          <option value="medium" selected>Sedang — Teks Formal</option>
+          <option value="hard">Sulit — Teks Teknis / Bisnis</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="testDuration">Durasi Tes</label>
+        <select id="testDuration">
+          <option value="60">1 Menit</option>
+          <option value="120" selected>2 Menit</option>
+          <option value="180">3 Menit</option>
+          <option value="300">5 Menit</option>
+        </select>
+      </div>
+      <div class="form-group"></div>
+    </div>
+    <div style="margin-top:8px;">
+      <button class="btn btn-primary" onclick="startTest()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Mulai Tes
+      </button>
+    </div>
+  </div>
+
+  <!-- Section 2: Area Tes (hidden by default) -->
+  <div class="card fade-in hidden" id="testCard">
+    <div class="card-title"><span class="dot"></span> <span id="testCandidateLabel">Tes Berlangsung</span></div>
+
+    <div class="live-stats">
+      <div class="stat-box highlight">
+        <div class="stat-value" id="liveWpm">0</div>
+        <div class="stat-label">WPM</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value green" id="liveAccuracy">100</div>
+        <div class="stat-label">Akurasi %</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value red" id="liveErrors">0</div>
+        <div class="stat-label">Kesalahan</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value yellow" id="liveTime">0:00</div>
+        <div class="stat-label">Waktu</div>
+      </div>
+    </div>
+
+    <div class="timer-bar">
+      <div class="timer-bar-fill" id="timerBar" style="width: 100%"></div>
+    </div>
+
+    <div class="typing-zone">
+      <div class="text-display" id="textDisplay"></div>
+      <div class="typing-input-area">
+        <input type="text" id="typingInput" placeholder="Mulai mengetik di sini..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="input-hint" id="inputHint">Ketik untuk memulai</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Hasil (hidden by default) -->
+  <div class="card fade-in hidden" id="resultCard">
+    <div class="card-title"><span class="dot"></span> Hasil Tes</div>
+
+    <div class="rating-section" id="ratingSection"></div>
+
+    <div id="resultCandidateInfo" style="text-align:center; margin-bottom:24px;"></div>
+
+    <div class="results-grid" id="resultsGrid"></div>
+
+    <div class="btn-group" style="justify-content: center;">
+      <button class="btn btn-primary" onclick="retakeTest()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Tes Ulang
+      </button>
+      <button class="btn btn-secondary" onclick="newCandidate()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Kandidat Baru
+      </button>
+    </div>
+  </div>
+
+  <!-- Section 4: Riwayat Tes -->
+  <div class="card fade-in" id="historyCard">
+    <div class="card-title">
+      <span class="dot"></span> Riwayat Tes Kandidat
+      <span style="margin-left:auto;">
+        <button class="btn btn-danger" style="padding:6px 14px; font-size:12px;" onclick="clearHistory()" id="clearBtn" class="hidden">Hapus Semua</button>
+      </span>
+    </div>
+    <div id="historyContent">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/></svg>
+        <p>Belum ada riwayat tes. Mulai tes pertama untuk melihat data di sini.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Indonesian Text Passages (per kategori & kesulitan) ──
+const passages = {
+  umum: {
+    easy: [
+      "Selamat pagi, hari ini cuaca cerah sekali. Saya ingin pergi ke taman untuk berjalan-jalan bersama keluarga. Di taman, kami akan bermain dan bersantai sambil menikmati udara segar yang sejuk. Anak-anak sangat senang karena mereka bisa berlari dan bermain dengan bebas di area terbuka yang luas dan hijau.",
+      "Indonesia adalah negara kepulauan yang sangat indah. Terdapat ribuan pulau dari Sabang sampai Merauke. Setiap pulau memiliki budaya dan keunikan tersendiri yang menarik untuk dipelajari. Keanekaragaman ini menjadikan Indonesia sebagai salah satu negara paling kaya akan warisan budaya dan alam di dunia.",
+      "Saya suka membaca buku di waktu senggang. Buku yang paling saya sukai adalah cerita tentang petualangan dan pengetahuan. Membaca membuat pikiran kita terbuka dan menambah wawasan tentang banyak hal baru. Setiap halaman membawa kita ke dunia yang berbeda dan memberikan pengalaman yang berharga.",
+      "Pasar tradisional selalu ramai di pagi hari. Para pedagang menjajakan berbagai macam sayuran segar dan buah-buahan. Pembeli datang dari berbagai penjuru untuk mencari bahan makanan dengan harga yang terjangkau dan kualitas yang baik. Suasana pasar sangat hidup dengan berbagai warna dan aroma yang khas.",
+      "Belajar bahasa asing sangat penting di era modern ini. Kemampuan berbahasa membuka banyak kesempatan dalam dunia kerja dan pendidikan. Dengan menguasai bahasa asing, kita dapat berkomunikasi dengan orang dari berbagai negara dan memperluas jaringan pertemanan secara global."
+    ],
+    medium: [
+      "Dalam rangka meningkatkan produktivitas kerja, perusahaan telah menerapkan sistem manajemen kinerja berbasis teknologi informasi. Setiap karyawan diwajibkan untuk mengisi laporan harian melalui aplikasi yang telah disediakan. Sistem ini memungkinkan manajemen untuk memantau perkembangan proyek secara real-time dan memberikan umpan balik yang konstruktif kepada seluruh anggota tim.",
+      "Pemerintah Indonesia terus berupaya meningkatkan kualitas infrastruktur di seluruh wilayah nusantara. Pembangunan jalan tol, bandara, dan pelabuhan menjadi prioritas utama dalam rencana pembangunan nasional. Investasi besar telah dialokasikan untuk memastikan konektivitas antar daerah semakin lancar dan mendukung pertumbuhan ekonomi yang berkelanjutan di berbagai sektor.",
+      "Transformasi digital telah mengubah cara perusahaan berinteraksi dengan pelanggan. Layanan berbasis daring memungkinkan transaksi dilakukan kapan saja dan di mana saja tanpa batasan waktu. Perusahaan yang mampu beradaptasi dengan perubahan teknologi ini akan memiliki keunggulan kompetitif yang signifikan dibandingkan dengan pesaing mereka di pasar yang semakin dinamis.",
+      "Pendidikan merupakan fondasi utama dalam membangun sumber daya manusia yang berkualitas tinggi. Kurikulum yang adaptif dan metode pengajaran yang inovatif sangat diperlukan untuk mempersiapkan generasi muda menghadapi tantangan global. Kolaborasi antara institusi pendidikan dan industri menjadi kunci keberhasilan dalam mencetak lulusan yang kompeten dan siap kerja.",
+      "Kesehatan mental karyawan menjadi perhatian serius di lingkungan kerja modern saat ini. Program kesejahteraan yang komprehensif mencakup konseling, kegiatan rekreasi, dan fleksibilitas jadwal kerja. Perusahaan yang peduli terhadap kesehatan mental karyawannya terbukti memiliki tingkat retensi dan produktivitas yang lebih tinggi secara konsisten."
+    ],
+    hard: [
+      "Implementasi sistem Enterprise Resource Planning memerlukan perencanaan strategis yang matang dan komprehensif. Proses migrasi data dari sistem legacy ke platform baru harus dilakukan secara bertahap dengan memperhatikan integritas dan konsistensi data. Manajemen perubahan organisasi juga menjadi faktor krusial dalam keberhasilan implementasi, mengingat resistensi terhadap perubahan seringkali menjadi hambatan utama dalam transformasi digital perusahaan.",
+      "Kebijakan moneter yang diterapkan oleh Bank Indonesia bertujuan untuk menjaga stabilitas nilai tukar rupiah dan mengendalikan laju inflasi pada koridor yang telah ditetapkan. Instrumen kebijakan seperti suku bunga acuan, operasi pasar terbuka, dan giro wajib minimum digunakan secara simultan untuk mencapai sasaran makroekonomi. Koordinasi yang erat antara otoritas moneter dan fiskal sangat diperlukan dalam menghadapi volatilitas pasar keuangan global.",
+      "Pengembangan infrastruktur teknologi cloud computing memerlukan arsitektur yang skalabel dan memiliki tingkat ketersediaan tinggi. Implementasi microservices dengan pendekatan containerization menggunakan Docker dan orchestration melalui Kubernetes telah menjadi standar industri. Aspek keamanan siber termasuk enkripsi data, manajemen identitas, dan pemantauan ancaman secara proaktif harus menjadi bagian integral dari setiap tahapan pengembangan sistem.",
+      "Strategi diversifikasi portofolio investasi perlu mempertimbangkan korelasi antar kelas aset dan profil risiko investor secara menyeluruh. Alokasi optimal antara instrumen pendapatan tetap, ekuitas, dan aset alternatif ditentukan melalui analisis kuantitatif menggunakan model mean-variance optimization. Rebalancing portofolio secara berkala diperlukan untuk memastikan eksposur risiko tetap sesuai dengan toleransi dan horizon investasi jangka panjang."
+    ]
+  },
+  apoteker: {
+    easy: [
+      "Apotek adalah tempat untuk membeli obat-obatan dan produk kesehatan. Setiap obat memiliki dosis dan aturan pakai yang harus diikuti oleh pasien. Apoteker bertugas membantu pasien memahami cara penggunaan obat yang benar dan aman. Pelayanan yang ramah dan informatif sangat penting dalam membangun kepercayaan pasien terhadap apotek.",
+      "Obat dibagi menjadi dua jenis utama yaitu obat bebas dan obat resep dokter. Obat bebas dapat dibeli tanpa resep dan biasanya digunakan untuk keluhan ringan seperti sakit kepala atau demam. Obat resep hanya bisa diperoleh dengan resep dari dokter karena memerlukan pengawasan medis dalam penggunaannya agar aman dan efektif.",
+      "Penyimpanan obat yang benar sangat penting untuk menjaga kualitas dan efektivitas obat. Beberapa obat harus disimpan di lemari pendingin dengan suhu tertentu. Obat sirup dan tetes mata biasanya memiliki masa pakai yang lebih pendek setelah dibuka. Selalu periksa tanggal kedaluwarsa sebelum menggunakan obat agar tetap aman dikonsumsi.",
+      "Vitamin dan suplemen kesehatan banyak tersedia di apotek dalam berbagai bentuk. Ada yang berbentuk tablet, kapsul, sirup, dan juga tablet kunyah untuk anak-anak. Setiap orang memiliki kebutuhan vitamin yang berbeda sesuai dengan kondisi kesehatan dan usia mereka. Konsultasikan dengan apoteker untuk memilih suplemen yang tepat sesuai kebutuhan tubuh.",
+      "Resep dokter harus ditulis dengan jelas agar apoteker dapat menyiapkan obat dengan tepat. Resep berisi nama pasien, nama obat, dosis, dan frekuensi penggunaan obat. Apoteker akan memeriksa resep tersebut sebelum menyerahkan obat kepada pasien. Jika ada keraguan, apoteker akan menghubungi dokter untuk melakukan konfirmasi lebih lanjut."
+    ],
+    medium: [
+      "Pelayanan kefarmasian di rumah sakit meliputi pengelolaan sediaan farmasi, alat kesehatan, dan bahan medis habis pakai. Apoteker bertanggung jawab dalam memastikan ketersediaan obat yang dibutuhkan oleh setiap unit pelayanan. Sistem distribusi obat menggunakan metode unit dose dispensing untuk meminimalkan kesalahan pemberian obat dan meningkatkan keselamatan pasien secara keseluruhan.",
+      "Interaksi obat merupakan perubahan efek suatu obat akibat penggunaan bersamaan dengan obat lain, makanan, atau minuman tertentu. Apoteker wajib melakukan skrining resep untuk mengidentifikasi potensi interaksi obat yang merugikan. Edukasi kepada pasien mengenai waktu minum obat dan pantangan makanan menjadi bagian penting dari pelayanan informasi obat di setiap fasilitas kesehatan.",
+      "Pengelolaan stok obat di apotek memerlukan sistem inventaris yang akurat dan terorganisir dengan baik. Metode First Expired First Out diterapkan untuk memastikan obat dengan tanggal kedaluwarsa lebih dekat dikeluarkan terlebih dahulu. Pemesanan obat dilakukan berdasarkan analisis pola konsumsi dan lead time dari distributor untuk menghindari terjadinya kekosongan stok maupun penumpukan obat yang berlebihan.",
+      "Konseling kefarmasian bertujuan memberikan pemahaman yang benar kepada pasien tentang penggunaan obat mereka. Apoteker menjelaskan indikasi, dosis, efek samping, dan cara penyimpanan obat secara lengkap dan mudah dipahami. Pasien dengan penyakit kronis seperti diabetes dan hipertensi memerlukan konseling berkala untuk memastikan kepatuhan terapi dan mengoptimalkan hasil pengobatan jangka panjang.",
+      "Pembuatan sediaan farmasi secara aseptis dilakukan di ruang steril dengan standar kebersihan yang sangat ketat. Sediaan injeksi dan infus memerlukan proses pencampuran yang dilakukan di dalam laminar air flow cabinet. Setiap tahapan proses didokumentasikan secara detail untuk menjamin ketertelusuran dan kualitas produk akhir yang akan diberikan kepada pasien."
+    ],
+    hard: [
+      "Farmakovigilans merupakan ilmu dan aktivitas yang berkaitan dengan deteksi, penilaian, pemahaman, dan pencegahan efek samping obat atau masalah terkait penggunaan obat lainnya. Sistem pelaporan efek samping obat yang terintegrasi memungkinkan evaluasi keamanan obat pasca pemasaran secara komprehensif. Apoteker memiliki peran sentral dalam mengidentifikasi dan melaporkan kejadian tidak diinginkan melalui formulir monitoring efek samping obat kepada Badan Pengawas Obat dan Makanan.",
+      "Implementasi sistem informasi manajemen farmasi berbasis elektronik mencakup modul e-prescribing, automated dispensing cabinet, dan barcode medication administration. Integrasi dengan rekam medis elektronik memungkinkan clinical decision support system memberikan peringatan otomatis terkait alergi obat, duplikasi terapi, dan interaksi obat yang berpotensi membahayakan. Validasi farmasi klinis terhadap setiap order obat menjadi standar keselamatan pasien yang wajib dipenuhi.",
+      "Farmakoekonomi menganalisis biaya dan hasil terapi obat untuk menentukan pilihan pengobatan yang paling efisien dari segi klinis dan ekonomi. Metode analisis yang digunakan meliputi cost-effectiveness analysis, cost-utility analysis, dan cost-benefit analysis dengan mempertimbangkan quality-adjusted life years sebagai parameter luaran. Hasil kajian farmakoekonomi menjadi dasar penyusunan formularium nasional dan kebijakan pengadaan obat di fasilitas kesehatan tingkat lanjut.",
+      "Penerapan pharmaceutical care mengharuskan apoteker melakukan assessment komprehensif terhadap terapi pasien meliputi identifikasi drug-related problems dan penyusunan care plan individual. Monitoring parameter klinis dan laboratorium dilakukan secara berkala untuk mengevaluasi efektivitas dan keamanan terapi yang sedang berjalan. Dokumentasi seluruh intervensi farmasi klinis dalam catatan perkembangan pasien terintegrasi merupakan bukti kontribusi apoteker dalam tim perawatan kesehatan multidisiplin."
+    ]
+  },
+  pendaftaran: {
+    easy: [
+      "Bagian pendaftaran adalah tempat pertama yang dikunjungi pasien saat datang ke rumah sakit. Petugas pendaftaran bertugas mencatat data pasien seperti nama, alamat, dan nomor telepon. Setiap pasien akan mendapatkan nomor rekam medis sebagai identitas selama berobat. Pelayanan yang cepat dan ramah akan membuat pasien merasa nyaman sejak awal kedatangan mereka.",
+      "Kartu identitas diperlukan saat melakukan pendaftaran pasien baru di rumah sakit. Data yang dicatat meliputi nama lengkap, tanggal lahir, jenis kelamin, dan alamat tempat tinggal. Pasien juga diminta untuk memberikan nomor telepon yang dapat dihubungi sewaktu-waktu. Semua data ini penting untuk keperluan administrasi dan komunikasi antara rumah sakit dengan pasien.",
+      "Jadwal praktik dokter harus diketahui oleh petugas pendaftaran agar pasien bisa dilayani dengan baik. Setiap dokter memiliki jadwal yang berbeda untuk setiap hari dalam seminggu. Petugas pendaftaran membantu pasien memilih jadwal yang sesuai dengan kebutuhan mereka. Informasi yang akurat tentang jadwal dokter akan mengurangi waktu tunggu pasien di rumah sakit.",
+      "Pasien lama yang sudah memiliki nomor rekam medis tidak perlu mengisi formulir pendaftaran ulang. Cukup dengan menyebutkan nama atau menunjukkan kartu berobat yang sudah dimiliki sebelumnya. Petugas akan mencari data pasien di sistem komputer untuk memperbarui informasi kunjungan. Proses ini lebih cepat dibandingkan pendaftaran pasien baru yang belum terdaftar di sistem.",
+      "Ruang tunggu pendaftaran harus dijaga agar tetap bersih, nyaman, dan tertata rapi. Tersedia kursi yang cukup untuk pasien dan keluarga yang menunggu giliran dipanggil. Nomor antrean digunakan agar proses pendaftaran berjalan secara teratur dan adil. Petugas memanggil pasien sesuai urutan nomor antrean untuk menjaga kenyamanan semua pengunjung."
+    ],
+    medium: [
+      "Sistem pendaftaran pasien rawat jalan terintegrasi dengan sistem informasi rumah sakit untuk memudahkan pengelolaan data secara menyeluruh. Setiap kunjungan pasien tercatat secara otomatis dalam database yang terhubung dengan unit pelayanan terkait. Petugas pendaftaran melakukan verifikasi kelengkapan dokumen administrasi termasuk rujukan dari fasilitas kesehatan tingkat pertama sebelum pasien diarahkan ke poliklinik yang dituju.",
+      "Proses pendaftaran pasien peserta jaminan kesehatan nasional memerlukan verifikasi eligibilitas melalui sistem bridging dengan platform asuransi kesehatan. Petugas memastikan bahwa kartu kepesertaan masih aktif dan sesuai dengan data kependudukan yang tercatat. Surat eligibilitas peserta diterbitkan secara elektronik setelah proses verifikasi berhasil dilakukan untuk menjamin kelancaran pelayanan kesehatan yang diberikan.",
+      "Manajemen rekam medis memerlukan sistem pengkodean dan pengarsipan yang terstruktur agar dokumen mudah ditemukan kembali. Sistem penomoran rekam medis menggunakan metode unit numbering system dimana satu pasien memiliki satu nomor tetap untuk semua kunjungan. Petugas filing bertanggung jawab dalam penyimpanan dan pengambilan berkas sesuai dengan prosedur tetap yang telah ditetapkan oleh manajemen rumah sakit.",
+      "Pendaftaran pasien rawat inap melibatkan koordinasi antara unit gawat darurat, poliklinik, dan bagian administrasi secara simultan. Ketersediaan tempat tidur dipantau melalui sistem bed management yang diperbarui secara berkala oleh setiap unit perawatan. Informasi mengenai hak kelas perawatan, persetujuan tindakan medis, dan estimasi biaya disampaikan kepada pasien atau keluarga sebelum proses admisi dilaksanakan.",
+      "Pelaporan statistik kunjungan pasien disusun secara berkala untuk mendukung pengambilan keputusan manajemen rumah sakit. Data kunjungan dikelompokkan berdasarkan jenis layanan, diagnosis utama, dan sumber pembiayaan untuk analisis lebih lanjut. Indikator mutu pelayanan pendaftaran seperti waktu tunggu dan kepuasan pasien dievaluasi setiap bulan untuk perbaikan yang berkelanjutan."
+    ],
+    hard: [
+      "Implementasi sistem Health Information Exchange memungkinkan pertukaran data rekam medis elektronik antar fasilitas kesehatan secara aman dan terstandarisasi. Protokol komunikasi menggunakan standar Health Level Seven International dan format Clinical Document Architecture untuk menjamin interoperabilitas sistem. Aspek keamanan data pasien dijamin melalui mekanisme enkripsi end-to-end, digital signature, dan audit trail yang komprehensif sesuai dengan regulasi perlindungan data pribadi yang berlaku.",
+      "Desain alur pendaftaran pasien berbasis lean management bertujuan mengeliminasi pemborosan waktu dan sumber daya pada setiap tahapan proses pelayanan. Value stream mapping digunakan untuk mengidentifikasi aktivitas yang tidak memberikan nilai tambah dan merancang proses yang lebih efisien secara keseluruhan. Penerapan sistem antrean elektronik dengan estimasi waktu tunggu yang akurat dan integrasi self-registration kiosk terbukti meningkatkan throughput dan kepuasan pasien secara signifikan.",
+      "Tata kelola informasi kesehatan mengacu pada regulasi tentang standar akreditasi rumah sakit dan peraturan menteri kesehatan tentang rekam medis elektronik. Klasifikasi diagnosis menggunakan International Classification of Diseases revisi kesepuluh dan klasifikasi tindakan menggunakan International Classification of Health Interventions untuk keperluan pelaporan dan klaim pembiayaan. Audit kepatuhan terhadap standar pengkodean dan kelengkapan dokumentasi klinis dilakukan secara periodik oleh komite rekam medis.",
+      "Sistem pendaftaran telemedicine mengintegrasikan platform konsultasi daring dengan rekam medis elektronik dan sistem penjadwalan otomatis yang kompleks. Verifikasi identitas pasien dilakukan melalui multi-factor authentication yang mencakup biometrik dan verifikasi dokumen digital secara real-time. Manajemen consent elektronik untuk layanan telehealth harus memenuhi aspek legal informed consent sesuai ketentuan praktik kedokteran jarak jauh yang diatur dalam peraturan perundang-undangan."
+    ]
+  },
+  akunting: {
+    easy: [
+      "Akunting adalah proses mencatat semua transaksi keuangan yang terjadi dalam sebuah perusahaan. Setiap pemasukan dan pengeluaran harus dicatat dengan rapi dan teratur. Catatan keuangan yang baik membantu pemilik usaha mengetahui kondisi keuangan mereka. Dengan pembukuan yang tertib, perusahaan dapat membuat keputusan bisnis yang lebih tepat dan terencana.",
+      "Faktur atau invoice adalah dokumen yang sangat penting dalam kegiatan jual beli barang dan jasa. Faktur berisi informasi tentang nama barang, jumlah, harga satuan, dan total pembayaran yang harus dilunasi. Setiap faktur memiliki nomor unik untuk memudahkan pencatatan dan pelacakan transaksi. Pembeli menggunakan faktur sebagai bukti pembelian dan dasar pembayaran kepada penjual.",
+      "Laporan keuangan dibuat setiap akhir bulan untuk mengetahui posisi keuangan perusahaan. Laporan ini mencakup pemasukan, pengeluaran, dan saldo akhir dari semua rekening yang ada. Pemilik usaha dan manajer menggunakan laporan ini untuk mengevaluasi kinerja bisnis mereka. Data yang akurat dalam laporan keuangan sangat penting untuk perencanaan anggaran periode selanjutnya.",
+      "Gaji karyawan dihitung berdasarkan jumlah hari kerja dan besaran upah yang telah disepakati. Potongan gaji meliputi pajak penghasilan, iuran kesehatan, dan iuran pensiun setiap bulan. Bagian akunting bertanggung jawab memastikan semua gaji dibayarkan tepat waktu sesuai jadwal. Slip gaji diberikan kepada setiap karyawan sebagai bukti pembayaran yang sah dan transparan.",
+      "Kas kecil digunakan untuk membayar pengeluaran operasional sehari-hari dalam jumlah yang kecil. Contoh pengeluaran kas kecil adalah pembelian alat tulis, biaya parkir, dan konsumsi rapat kantor. Setiap pengeluaran harus disertai dengan bukti berupa kwitansi atau nota pembelian yang lengkap. Pengisian ulang kas kecil dilakukan setelah dana hampir habis dengan mengajukan permintaan kepada bagian keuangan."
+    ],
+    medium: [
+      "Penyusunan laporan keuangan konsolidasi memerlukan eliminasi transaksi antar perusahaan dalam satu grup usaha secara cermat. Piutang dan utang antar entitas afiliasi harus dieliminasi agar tidak terjadi pencatatan ganda yang menyesatkan. Standar akuntansi keuangan mengatur secara rinci prosedur konsolidasi yang harus diikuti termasuk perlakuan terhadap kepentingan non-pengendali dan goodwill yang timbul dari akuisisi entitas anak.",
+      "Rekonsiliasi bank dilakukan secara berkala untuk memastikan kesesuaian antara catatan kas perusahaan dengan laporan mutasi rekening dari pihak bank. Selisih yang ditemukan harus ditelusuri dan diidentifikasi penyebabnya seperti cek yang masih beredar, setoran dalam perjalanan, atau biaya administrasi yang belum tercatat. Proses rekonsiliasi yang tepat waktu dan akurat merupakan bagian penting dari pengendalian internal perusahaan.",
+      "Perhitungan pajak pertambahan nilai memerlukan pemahaman yang mendalam tentang mekanisme pajak keluaran dan pajak masukan. Pengusaha kena pajak wajib memungut pajak atas setiap penyerahan barang atau jasa kena pajak dan menyetorkannya ke kas negara. Faktur pajak elektronik diterbitkan melalui aplikasi yang telah ditentukan oleh otoritas perpajakan untuk memastikan kepatuhan administrasi perpajakan yang benar.",
+      "Sistem pengendalian internal dirancang untuk memberikan keyakinan yang memadai atas keandalan pelaporan keuangan dan kepatuhan terhadap regulasi. Pemisahan tugas antara fungsi otorisasi, pencatatan, dan penyimpanan aset merupakan prinsip dasar yang wajib diterapkan. Evaluasi berkala terhadap efektivitas pengendalian internal dilakukan oleh auditor untuk mengidentifikasi kelemahan dan merekomendasikan perbaikan yang diperlukan.",
+      "Penyusutan aset tetap dihitung menggunakan metode yang konsisten sesuai dengan kebijakan akuntansi perusahaan yang telah ditetapkan. Metode garis lurus mengalokasikan biaya penyusutan secara merata selama masa manfaat aset yang diperkirakan. Pencatatan penyusutan memengaruhi nilai buku aset di neraca dan beban operasional di laporan laba rugi sehingga berdampak langsung pada perhitungan laba bersih perusahaan."
+    ],
+    hard: [
+      "Penerapan International Financial Reporting Standards mengharuskan perusahaan melakukan penyesuaian signifikan dalam kebijakan pengakuan pendapatan sesuai dengan model lima langkah yang ditetapkan dalam standar tersebut. Identifikasi kewajiban pelaksanaan yang terpisah, penentuan harga transaksi yang mencakup pertimbangan variabel, dan alokasi harga ke masing-masing kewajiban pelaksanaan memerlukan professional judgment yang mendalam dari tim akunting perusahaan.",
+      "Implementasi enterprise resource planning pada modul keuangan mencakup konfigurasi chart of accounts multi-dimensi, automated journal entries, dan intercompany reconciliation yang terintegrasi dengan modul operasional. Proses month-end closing yang terautomasi meliputi accrual recognition, foreign currency revaluation, dan financial statement consolidation dengan eliminasi jurnal otomatis berdasarkan aturan bisnis yang telah dikonfigurasi dalam sistem.",
+      "Transfer pricing documentation mengharuskan perusahaan multinasional menyiapkan dokumentasi yang memadai untuk membuktikan bahwa transaksi afiliasi dilakukan berdasarkan prinsip kewajaran dan kelaziman usaha. Analisis kesebandingan menggunakan metode comparable uncontrolled price, resale price method, atau transactional net margin method disesuaikan dengan karakteristik transaksi dan ketersediaan data pembanding yang relevan dari database komersial yang diakui secara internasional.",
+      "Audit atas estimasi akuntansi yang kompleks seperti penurunan nilai goodwill, provisi litigasi, dan instrumen keuangan derivatif memerlukan penerapan standar audit yang mensyaratkan evaluasi terhadap kewajaran asumsi manajemen. Auditor independen melakukan pengujian retrospektif atas estimasi periode sebelumnya dan menggunakan tenaga ahli untuk menilai model valuasi yang diterapkan oleh manajemen perusahaan dalam menentukan nilai wajar aset dan liabilitas keuangan."
+    ]
+  }
+};
+
+// ── State ──
+let state = {
+  candidateName: '',
+  candidatePosition: '',
+  duration: 120,
+  difficulty: 'medium',
+  category: 'umum',
+  currentText: '',
+  charIndex: 0,
+  errors: 0,
+  correctChars: 0,
+  totalTyped: 0,
+  startTime: null,
+  timerInterval: null,
+  isRunning: false,
+  isFinished: false,
+  timeLeft: 0,
+  history: JSON.parse(localStorage.getItem('typingTestHistory') || '[]')
+};
+
+// ── DOM ──
+const setupCard = document.getElementById('setupCard');
+const testCard = document.getElementById('testCard');
+const resultCard = document.getElementById('resultCard');
+const textDisplay = document.getElementById('textDisplay');
+const typingInput = document.getElementById('typingInput');
+const inputHint = document.getElementById('inputHint');
+const timerBar = document.getElementById('timerBar');
+
+function pickText() {
+  const list = passages[state.category][state.difficulty];
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function renderText() {
+  const chars = state.currentText.split('').map((ch, i) => {
+    let cls = 'pending';
+    if (i < state.charIndex) {
+      cls = state.typedChars && state.typedChars[i] === ch ? 'correct' : 'incorrect';
+    } else if (i === state.charIndex) {
+      cls = 'current';
+    }
+    const display = ch === ' ' ? '&nbsp;' : ch;
+    return `<span class="char ${cls}">${display}</span>`;
+  });
+  textDisplay.innerHTML = chars.join('');
+}
+
+function updateLiveStats() {
+  const elapsed = state.startTime ? (Date.now() - state.startTime) / 1000 : 0;
+  const minutes = elapsed / 60;
+  const wpm = minutes > 0 ? Math.round((state.correctChars / 5) / minutes) : 0;
+  const accuracy = state.totalTyped > 0 ? Math.round((state.correctChars / state.totalTyped) * 100) : 100;
+
+  document.getElementById('liveWpm').textContent = wpm;
+  document.getElementById('liveAccuracy').textContent = accuracy;
+  document.getElementById('liveErrors').textContent = state.errors;
+
+  const mins = Math.floor(state.timeLeft / 60);
+  const secs = state.timeLeft % 60;
+  document.getElementById('liveTime').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+
+  const pct = (state.timeLeft / state.duration) * 100;
+  timerBar.style.width = pct + '%';
+}
+
+function startTest() {
+  const name = document.getElementById('candidateName').value.trim();
+  const position = document.getElementById('candidatePosition').value.trim();
+  if (!name) {
+    document.getElementById('candidateName').focus();
+    document.getElementById('candidateName').style.borderColor = 'var(--error)';
+    setTimeout(() => document.getElementById('candidateName').style.borderColor = '', 1500);
+    return;
+  }
+
+  state.candidateName = name;
+  state.candidatePosition = position || '-';
+  state.duration = parseInt(document.getElementById('testDuration').value);
+  state.difficulty = document.getElementById('difficultyLevel').value;
+  state.category = document.getElementById('textCategory').value;
+  state.currentText = pickText();
+  state.charIndex = 0;
+  state.errors = 0;
+  state.correctChars = 0;
+  state.totalTyped = 0;
+  state.typedChars = {};
+  state.startTime = null;
+  state.isRunning = false;
+  state.isFinished = false;
+  state.timeLeft = state.duration;
+
+  document.getElementById('testCandidateLabel').textContent = `Tes: ${state.candidateName}`;
+  setupCard.classList.add('hidden');
+  resultCard.classList.add('hidden');
+  testCard.classList.remove('hidden');
+
+  renderText();
+  updateLiveStats();
+
+  typingInput.value = '';
+  typingInput.disabled = false;
+  inputHint.textContent = 'Ketik untuk memulai';
+
+  setTimeout(() => typingInput.focus(), 100);
+}
+
+typingInput.addEventListener('input', function(e) {
+  if (state.isFinished) return;
+
+  if (!state.isRunning) {
+    state.isRunning = true;
+    state.startTime = Date.now();
+    inputHint.textContent = '';
+    state.timerInterval = setInterval(() => {
+      state.timeLeft--;
+      updateLiveStats();
+      if (state.timeLeft <= 0) {
+        finishTest();
+      }
+    }, 1000);
+  }
+
+  const val = this.value;
+  const lastChar = val[val.length - 1];
+
+  if (val.length > 0 && state.charIndex < state.currentText.length) {
+    const expected = state.currentText[state.charIndex];
+    state.typedChars[state.charIndex] = lastChar;
+    state.totalTyped++;
+
+    if (lastChar === expected) {
+      state.correctChars++;
+    } else {
+      state.errors++;
+    }
+    state.charIndex++;
+    this.value = '';
+    renderText();
+    updateLiveStats();
+
+    if (state.charIndex >= state.currentText.length) {
+      // text exhausted → load more text
+      state.currentText += ' ' + pickText();
+      renderText();
+    }
+  }
+});
+
+// Prevent paste
+typingInput.addEventListener('paste', e => e.preventDefault());
+
+function finishTest() {
+  state.isFinished = true;
+  state.isRunning = false;
+  clearInterval(state.timerInterval);
+  typingInput.disabled = true;
+  inputHint.textContent = 'Tes selesai';
+
+  const elapsed = (Date.now() - state.startTime) / 1000;
+  const minutes = elapsed / 60;
+  const wpm = minutes > 0 ? Math.round((state.correctChars / 5) / minutes) : 0;
+  const accuracy = state.totalTyped > 0 ? Math.round((state.correctChars / state.totalTyped) * 100) : 100;
+  const cpm = minutes > 0 ? Math.round(state.correctChars / minutes) : 0;
+
+  showResults(wpm, accuracy, state.errors, cpm);
+  saveHistory(wpm, accuracy, state.errors, cpm);
+}
+
+function getRating(wpm, accuracy) {
+  if (wpm >= 60 && accuracy >= 95) return { label: 'Sangat Baik', cls: 'excellent', emoji: '🏆', desc: 'Kandidat menunjukkan kecepatan dan akurasi mengetik yang luar biasa.' };
+  if (wpm >= 40 && accuracy >= 90) return { label: 'Baik', cls: 'good', emoji: '✅', desc: 'Kandidat memiliki kemampuan mengetik yang baik dan memenuhi standar.' };
+  if (wpm >= 25 && accuracy >= 80) return { label: 'Cukup', cls: 'average', emoji: '📝', desc: 'Kandidat memiliki kemampuan dasar yang masih perlu ditingkatkan.' };
+  return { label: 'Perlu Latihan', cls: 'poor', emoji: '⚠️', desc: 'Kandidat memerlukan pelatihan lebih lanjut untuk meningkatkan kecepatan dan akurasi.' };
+}
+
+function showResults(wpm, accuracy, errors, cpm) {
+  const rating = getRating(wpm, accuracy);
+  const diffLabel = {easy: 'Mudah', medium: 'Sedang', hard: 'Sulit'}[state.difficulty];
+  const catLabel = {umum: 'Umum', apoteker: 'Apoteker', pendaftaran: 'Pendaftaran', akunting: 'Akunting'}[state.category];
+
+  document.getElementById('ratingSection').innerHTML = `
+    <div class="rating-badge rating-${rating.cls}">${rating.emoji} ${rating.label}</div>
+    <div class="rating-desc">${rating.desc}</div>
+  `;
+
+  document.getElementById('resultCandidateInfo').innerHTML = `
+    <div style="font-size:18px; font-weight:700; margin-bottom:4px;">${state.candidateName}</div>
+    <div style="font-size:13px; color:var(--text-muted);">${state.candidatePosition} · ${catLabel} · Tingkat ${diffLabel} · ${state.duration / 60} Menit</div>
+  `;
+
+  document.getElementById('resultsGrid').innerHTML = `
+    <div class="result-card wpm-card">
+      <div class="result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="result-big-value" style="color:var(--accent)">${wpm}</div>
+      <div class="result-unit">Kata / Menit (WPM)</div>
+    </div>
+    <div class="result-card acc-card">
+      <div class="result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="result-big-value" style="color:var(--success)">${accuracy}%</div>
+      <div class="result-unit">Akurasi</div>
+    </div>
+    <div class="result-card err-card">
+      <div class="result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+      <div class="result-big-value" style="color:var(--error)">${errors}</div>
+      <div class="result-unit">Kesalahan</div>
+    </div>
+  `;
+
+  testCard.classList.add('hidden');
+  resultCard.classList.remove('hidden');
+}
+
+function saveHistory(wpm, accuracy, errors, cpm) {
+  const record = {
+    name: state.candidateName,
+    position: state.candidatePosition,
+    wpm, accuracy, errors, cpm,
+    duration: state.duration,
+    difficulty: state.difficulty,
+    category: state.category,
+    timestamp: new Date().toISOString()
+  };
+  state.history.unshift(record);
+  if (state.history.length > 50) state.history.pop();
+  localStorage.setItem('typingTestHistory', JSON.stringify(state.history));
+  renderHistory();
+}
+
+function renderHistory() {
+  const container = document.getElementById('historyContent');
+  const clearBtn = document.getElementById('clearBtn');
+
+  if (!state.history.length) {
+    container.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/></svg>
+      <p>Belum ada riwayat tes.</p>
+    </div>`;
+    clearBtn.style.display = 'none';
+    return;
+  }
+
+  clearBtn.style.display = 'inline-flex';
+  const diffLabels = {easy: 'Mudah', medium: 'Sedang', hard: 'Sulit'};
+  const catLabels = {umum: 'Umum', apoteker: 'Apoteker', pendaftaran: 'Pendaftaran', akunting: 'Akunting'};
+
+  let html = `<div style="overflow-x:auto;"><table class="history-table">
+    <thead><tr>
+      <th>Nama</th>
+      <th>Posisi</th>
+      <th>Kategori</th>
+      <th>WPM</th>
+      <th>Akurasi</th>
+      <th>Kesalahan</th>
+      <th>Level</th>
+      <th>Penilaian</th>
+      <th>Tanggal</th>
+    </tr></thead>
+    <tbody>`;
+
+  state.history.forEach(r => {
+    const rating = getRating(r.wpm, r.accuracy);
+    const d = new Date(r.timestamp);
+    const dateStr = d.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+    const timeStr = d.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+
+    html += `<tr>
+      <td>${r.name}</td>
+      <td>${r.position}</td>
+      <td>${catLabels[r.category] || r.category || 'Umum'}</td>
+      <td class="mono">${r.wpm}</td>
+      <td class="mono">${r.accuracy}%</td>
+      <td class="mono">${r.errors}</td>
+      <td>${diffLabels[r.difficulty] || r.difficulty}</td>
+      <td><span class="table-badge ${rating.cls}">${rating.label}</span></td>
+      <td style="white-space:nowrap;">${dateStr} ${timeStr}</td>
+    </tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function retakeTest() {
+  startTest();
+}
+
+function newCandidate() {
+  resultCard.classList.add('hidden');
+  testCard.classList.add('hidden');
+  setupCard.classList.remove('hidden');
+  document.getElementById('candidateName').value = '';
+  document.getElementById('candidatePosition').value = '';
+  document.getElementById('candidateName').focus();
+}
+
+function clearHistory() {
+  if (confirm('Hapus semua riwayat tes? Tindakan ini tidak dapat dibatalkan.')) {
+    state.history = [];
+    localStorage.setItem('typingTestHistory', '[]');
+    renderHistory();
+  }
+}
+
+// Init
+renderHistory();
+</script>
+
+</body>
+</html>
